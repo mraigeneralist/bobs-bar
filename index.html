@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bob's Bar — Koramangala, Bangalore</title>
+  <meta name="description" content="Bob's Bar in Koramangala, Bangalore — old-school pub charm meets modern chill vibes. Craft beers, cocktails, live music, and the best bar food in Bengaluru.">
+  <meta property="og:title" content="Bob's Bar — Koramangala, Bangalore">
+  <meta property="og:description" content="Craft beers, killer cocktails & the best bar snacks in Koramangala. Old Bangalore, Cold Pints.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    img { max-width: 100%; height: auto; }
+    body { overflow-x: hidden; }
+
+    :root {
+      --bg:          #0A0806;
+      --bg-2:        #120E09;
+      --amber:       #D4832A;
+      --amber-light: #F0A84A;
+      --amber-dark:  #9A5E1A;
+      --cream:       #F0E6CC;
+      --cream-dim:   #C0AE8E;
+      --red:         #8B2020;
+      --text:        #E8DCC8;
+      --text-dim:    #9A8E78;
+      --border:      rgba(212,131,42,0.22);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Libre Baskerville', Georgia, serif;
+      line-height: 1.6;
+    }
+
+    /* Grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 1.4rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.4s ease;
+    }
+    nav.scrolled {
+      background: rgba(10,8,6,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2.5rem;
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.9rem;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      text-decoration: none;
+      line-height: 1;
+    }
+    .nav-logo span { color: var(--cream); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--amber); }
+    .nav-cta {
+      background: var(--amber) !important;
+      color: var(--bg) !important;
+      padding: 0.55rem 1.4rem;
+      font-weight: 700;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: background 0.3s !important;
+    }
+    .nav-cta:hover { background: var(--amber-light) !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0.5rem;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--cream);
+      transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: rgba(10,8,6,0.98);
+      z-index: 190;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .mobile-menu.open { opacity: 1; pointer-events: all; }
+    .mobile-menu a {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 3.2rem;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--amber); }
+    .mobile-menu .mob-cta {
+      background: var(--amber);
+      color: var(--bg);
+      font-size: 1.4rem;
+      padding: 0.8rem 2.5rem;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 55% at 50% 105%, rgba(180,90,20,0.42) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 35% at 20% 55%, rgba(139,32,32,0.14) 0%, transparent 60%),
+        #0A0806;
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      background: url('https://picsum.photos/seed/darkpub/1600/900') center/cover no-repeat;
+      opacity: 0.1;
+      mix-blend-mode: luminosity;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+      max-width: 960px;
+    }
+    .hero-eyebrow {
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      color: var(--amber);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.3s ease forwards;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(6.5rem, 22vw, 17rem);
+      line-height: 0.83;
+      letter-spacing: -0.01em;
+      color: var(--cream);
+      text-shadow: 0 0 90px rgba(212,131,42,0.35), 0 0 160px rgba(212,131,42,0.12);
+      opacity: 0;
+      animation: fadeUp 0.9s 0.5s ease forwards;
+    }
+    .hero-title .amber-glow {
+      color: var(--amber);
+      text-shadow: 0 0 50px rgba(212,131,42,0.9), 0 0 120px rgba(212,131,42,0.35);
+    }
+    .hero-tagline {
+      font-size: clamp(0.7rem, 1.8vw, 0.88rem);
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      margin-top: 1.4rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s ease forwards;
+    }
+    .hero-divider {
+      width: 55px;
+      height: 1px;
+      background: var(--amber);
+      margin: 1.6rem auto;
+      opacity: 0;
+      animation: fadeUp 0.9s 1s ease forwards;
+    }
+    .hero-sub {
+      font-style: italic;
+      color: var(--text-dim);
+      font-size: 0.98rem;
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 1.15s ease forwards;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s 1.3s ease forwards;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      opacity: 0;
+      animation: fadeIn 1s 2.2s ease forwards;
+    }
+    .hero-scroll::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--amber), transparent);
+      animation: pulse-line 2s 2.8s ease-in-out infinite;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--amber);
+      color: var(--bg);
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2rem;
+      min-height: 48px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    .btn-primary:hover {
+      background: var(--amber-light);
+      box-shadow: 0 8px 32px rgba(212,131,42,0.45);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid var(--border);
+      color: var(--cream-dim);
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1rem 2rem;
+      min-height: 48px;
+      transition: all 0.3s;
+    }
+    .btn-outline:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    /* ===== MARQUEE ===== */
+    .marquee-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-2);
+      padding: 1rem 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding: 0 2rem;
+      font-family: 'Bebas Neue', cursive;
+      font-size: 0.9rem;
+      letter-spacing: 0.28em;
+      color: var(--amber);
+      white-space: nowrap;
+    }
+    .marquee-dot { color: var(--text-dim); font-size: 0.5rem; }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      color: var(--amber);
+      margin-bottom: 0.4rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(3rem, 7.5vw, 5.5rem);
+      line-height: 0.88;
+      letter-spacing: 0.02em;
+      color: var(--cream);
+      margin-bottom: 1.4rem;
+    }
+    .section-title .line2 { color: var(--amber); }
+    .section-divider {
+      width: 48px;
+      height: 2px;
+      background: var(--amber);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ===== OFFERINGS ===== */
+    #offerings { background: var(--bg-2); }
+    .offerings-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+    .offering-card {
+      background: var(--bg);
+      padding: 2.8rem 1.8rem;
+      text-align: center;
+      transition: background 0.35s;
+      position: relative;
+    }
+    .offering-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 2px;
+      background: var(--amber);
+      transition: width 0.4s ease;
+    }
+    .offering-card:hover::after { width: 100%; }
+    .offering-card:hover { background: rgba(212,131,42,0.05); }
+    .offering-icon {
+      font-size: 2.4rem;
+      color: var(--amber);
+      margin-bottom: 1.3rem;
+    }
+    .offering-name {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.55rem;
+      letter-spacing: 0.07em;
+      color: var(--cream);
+      margin-bottom: 0.8rem;
+    }
+    .offering-desc {
+      font-size: 0.82rem;
+      color: var(--text-dim);
+      line-height: 1.75;
+    }
+
+    /* ===== ABOUT ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-text p {
+      color: var(--text-dim);
+      margin-bottom: 1.2rem;
+      font-size: 0.93rem;
+      line-height: 1.95;
+    }
+    .about-text p strong { color: var(--cream); }
+    .about-stat-row {
+      display: flex;
+      gap: 3rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 3rem;
+      color: var(--amber);
+      line-height: 1;
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-wrap img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+    }
+    .about-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -14px -14px 14px 14px;
+      border: 1px solid var(--border);
+      z-index: -1;
+    }
+    .about-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      left: -1.5rem;
+      background: var(--amber);
+      color: var(--bg);
+      padding: 1rem 1.6rem;
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.15rem;
+      letter-spacing: 0.07em;
+      line-height: 1.3;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    #testimonials { background: var(--bg-2); }
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .test-card {
+      border: 1px solid var(--border);
+      padding: 2.5rem 2rem;
+      transition: border-color 0.3s;
+    }
+    .test-card:hover { border-color: rgba(212,131,42,0.6); }
+    .test-q {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 5rem;
+      line-height: 0.65;
+      color: var(--amber);
+      opacity: 0.28;
+      margin-bottom: 1rem;
+    }
+    .test-text {
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--text-dim);
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+    }
+    .test-stars {
+      color: var(--amber);
+      font-size: 0.8rem;
+      margin-bottom: 0.6rem;
+    }
+    .test-author {
+      font-family: 'Bebas Neue', cursive;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+    }
+    .test-role {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* ===== GALLERY ===== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 210px;
+      gap: 0.6rem;
+      margin-top: 3rem;
+    }
+    .gal-item {
+      overflow: hidden;
+      position: relative;
+    }
+    .gal-item:nth-child(1) {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    .gal-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.82) saturate(0.65);
+      transition: filter 0.45s, transform 0.5s;
+    }
+    .gal-item:hover img {
+      filter: brightness(1) saturate(1);
+      transform: scale(1.05);
+    }
+
+    /* ===== CONTACT ===== */
+    #contact { background: var(--bg); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 4rem;
+      margin-top: 3rem;
+      align-items: start;
+    }
+    .contact-item {
+      display: flex;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+      align-items: flex-start;
+    }
+    .contact-icon-box {
+      width: 44px; height: 44px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+    .contact-label {
+      font-size: 0.67rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.25rem;
+    }
+    .contact-value {
+      color: var(--cream);
+      font-size: 0.93rem;
+    }
+    .contact-value a {
+      color: var(--cream);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .contact-value a:hover { color: var(--amber); }
+    .map-frame {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: 1px solid var(--border);
+      display: block;
+      filter: grayscale(1) brightness(0.65) contrast(1.2);
+      transition: filter 0.4s;
+    }
+    .map-frame:hover { filter: grayscale(0.4) brightness(0.85); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+      background: var(--bg-2);
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 2.4rem;
+      color: var(--amber);
+      letter-spacing: 0.05em;
+    }
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--amber); }
+    .footer-copy {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    @keyframes pulse-line {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50%       { opacity: 0.4; transform: scaleY(0.6); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .offerings-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+      .about-img-wrap { max-width: 480px; }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+      .gal-item:nth-child(1) { grid-column: span 2; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      nav.scrolled { padding: 0.8rem 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 4rem 1.5rem; }
+      .offerings-grid { grid-template-columns: 1fr 1fr; }
+      .test-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
+      .gal-item:nth-child(1) { grid-column: span 2; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .about-stat-row { gap: 2rem; }
+    }
+
+    @media (max-width: 480px) {
+      .offerings-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 220px; }
+      .gal-item:nth-child(1) { grid-column: span 1; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+      .about-stat-row { gap: 1.5rem; flex-wrap: wrap; }
+      .footer-links { flex-wrap: wrap; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <a href="#offerings" onclick="closeMenu()">Menu</a>
+    <a href="#about" onclick="closeMenu()">Our Story</a>
+    <a href="#gallery" onclick="closeMenu()">Gallery</a>
+    <a href="#contact" onclick="closeMenu()">Visit Us</a>
+    <a href="tel:+917975619710" class="mob-cta" onclick="closeMenu()">
+      <i class="fa-solid fa-phone" aria-hidden="true"></i> Call Now
+    </a>
+  </div>
+
+  <!-- NAV -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <a href="#home" class="nav-logo" aria-label="Bob's Bar home">BOB'S <span>BAR</span></a>
+    <ul class="nav-links">
+      <li><a href="#offerings">Menu</a></li>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Find Us</a></li>
+      <li><a href="tel:+917975619710" class="nav-cta" aria-label="Call Bob's Bar">
+        <i class="fa-solid fa-phone" aria-hidden="true"></i>&nbsp; Call Now
+      </a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home" aria-label="Welcome to Bob's Bar">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-img" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Koramangala, Bangalore &nbsp;·&nbsp; Since 2019</p>
+      <h1 class="hero-title">
+        BOB'S<br>
+        <span class="amber-glow">BAR</span>
+      </h1>
+      <p class="hero-tagline">Old Bangalore &nbsp;·&nbsp; Cold Pints &nbsp;·&nbsp; Real Vibes</p>
+      <div class="hero-divider" aria-hidden="true"></div>
+      <p class="hero-sub">Where old-school Bangalore charm meets the city's finest craft pours — pocket-friendly, always buzzing, entirely yours.</p>
+      <div class="hero-actions">
+        <a href="tel:+917975619710" class="btn-primary" aria-label="Call Bob's Bar now">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i> Call Now
+        </a>
+        <a href="#offerings" class="btn-outline" aria-label="Explore our menu">
+          <i class="fa-solid fa-beer-mug-empty" aria-hidden="true"></i> See The Menu
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">Scroll</div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-item">Craft Beers <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Classic Cocktails <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Live Music Fridays <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Bar Bites <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Koramangala 7th Block <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">LGBTQIA+ Friendly <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Open Till 1 AM <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Craft Beers <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Classic Cocktails <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Live Music Fridays <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Bar Bites <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Koramangala 7th Block <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">LGBTQIA+ Friendly <span class="marquee-dot">✦</span></div>
+      <div class="marquee-item">Open Till 1 AM <span class="marquee-dot">✦</span></div>
+    </div>
+  </div>
+
+  <!-- OFFERINGS -->
+  <section id="offerings" aria-label="Menu and offerings">
+    <div class="container">
+      <p class="section-label">What We Pour</p>
+      <h2 class="section-title">THE<br><span class="line2">GOOD STUFF</span></h2>
+      <div class="section-divider" aria-hidden="true"></div>
+      <div class="offerings-grid" role="list">
+
+        <article class="offering-card reveal" role="listitem">
+          <div class="offering-icon" aria-hidden="true"><i class="fa-solid fa-beer-mug-empty"></i></div>
+          <h3 class="offering-name">Craft Beers</h3>
+          <p class="offering-desc">Local and imported draught, rotating taps and a handpicked bottle list. Always fresh, never ordinary. Start with the house lager.</p>
+        </article>
+
+        <article class="offering-card reveal" role="listitem">
+          <div class="offering-icon" aria-hidden="true"><i class="fa-solid fa-martini-glass-citrus"></i></div>
+          <h3 class="offering-name">Cocktails</h3>
+          <p class="offering-desc">House signatures, classic pours and spirit flights. Our bartenders know their craft — from whisky sours to masala gin fizzes.</p>
+        </article>
+
+        <article class="offering-card reveal" role="listitem">
+          <div class="offering-icon" aria-hidden="true"><i class="fa-solid fa-drumstick-bite"></i></div>
+          <h3 class="offering-name">Bar Bites</h3>
+          <p class="offering-desc">Beef roast, chicken mince balls, spiced kebabs and loaded nachos. South Indian bar food that hits different after midnight.</p>
+        </article>
+
+        <article class="offering-card reveal" role="listitem">
+          <div class="offering-icon" aria-hidden="true"><i class="fa-solid fa-music"></i></div>
+          <h3 class="offering-name">Live Music</h3>
+          <p class="offering-desc">Friday night gigs, open mics and DJ nights. The kind of music you discover here ends up on your playlist forever.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-label="About Bob's Bar">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="section-label">Our Story</p>
+          <h2 class="section-title">THE OLD<br><span class="line2">BANGALORE SPIRIT</span></h2>
+          <div class="section-divider" aria-hidden="true"></div>
+          <p><strong>Bob's Bar was born from a simple conviction:</strong> Bangalore needed a place that felt like it belonged to everyone — the old-timer who remembers the city before the flyovers, and the millennial who moved here for the startup dream.</p>
+          <p>Tucked into Raheja Arcade, Koramangala 7th Block, we're small by design. Warm light, mismatched bar stools, vintage Kannada cinema posters on the walls, and a bartender who remembers your usual order by your third visit.</p>
+          <p>We're <strong>proudly LGBTQIA+ friendly</strong>, a little loud, and completely ourselves. No VIP tables. No dress code. Just good drinks, honest food, and conversations that keep going until last call.</p>
+          <div class="about-stat-row" role="list">
+            <div role="listitem">
+              <span class="stat-num" aria-label="4.1 star rating">4.1★</span>
+              <span class="stat-label">Avg Rating</span>
+            </div>
+            <div role="listitem">
+              <span class="stat-num" aria-label="Over ten thousand reviews">10K+</span>
+              <span class="stat-label">Reviews</span>
+            </div>
+            <div role="listitem">
+              <span class="stat-num" aria-label="Five years in business">5 Yrs</span>
+              <span class="stat-label">Running Strong</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-img-wrap reveal" aria-hidden="true">
+          <img src="https://picsum.photos/seed/vintagepub/600/800" alt="Inside Bob's Bar — warm amber lighting and vintage decor">
+          <div class="about-badge">Koramangala<br>7th Block</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" aria-label="Customer reviews">
+    <div class="container">
+      <p class="section-label">What People Say</p>
+      <h2 class="section-title">THE<br><span class="line2">REGULARS SPEAK</span></h2>
+      <div class="section-divider" aria-hidden="true"></div>
+      <div class="test-grid">
+
+        <article class="test-card reveal">
+          <div class="test-q" aria-hidden="true">"</div>
+          <p class="test-text">Honestly the most unpretentious bar in Bangalore. No one's going to judge what you're wearing or how many pints you've had. The beef roast here is criminally underrated.</p>
+          <div class="test-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="test-author">Rohan M.</p>
+          <p class="test-role">Regular · Koramangala</p>
+        </article>
+
+        <article class="test-card reveal">
+          <div class="test-q" aria-hidden="true">"</div>
+          <p class="test-text">The draught beer is always fresh and the staff actually know what they're doing behind the bar. Friday night live gigs are a hidden gem. Been coming here for two years.</p>
+          <div class="test-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="test-author">Priya S.</p>
+          <p class="test-role">Verified Review · Zomato</p>
+        </article>
+
+        <article class="test-card reveal">
+          <div class="test-q" aria-hidden="true">"</div>
+          <p class="test-text">Found Bob's on a random Tuesday and it became my second home. Warm, inclusive, affordable — and the cocktails punch well above their price point. Don't change a thing.</p>
+          <div class="test-stars" aria-label="4 out of 5 stars">★★★★☆</div>
+          <p class="test-author">Arjun K.</p>
+          <p class="test-role">MagicPin Review</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" aria-label="Photo gallery">
+    <div class="container">
+      <p class="section-label">The Atmosphere</p>
+      <h2 class="section-title">GALLERY</h2>
+      <div class="section-divider" aria-hidden="true"></div>
+      <div class="gallery-grid" role="list">
+        <div class="gal-item reveal" role="listitem">
+          <img src="https://picsum.photos/seed/pubnight99/800/900" alt="Bob's Bar at night — warm amber ambience">
+        </div>
+        <div class="gal-item reveal" role="listitem">
+          <img src="https://picsum.photos/seed/craftbeer42/400/300" alt="Craft beer taps at Bob's Bar">
+        </div>
+        <div class="gal-item reveal" role="listitem">
+          <img src="https://picsum.photos/seed/cocktailnight/400/300" alt="Handcrafted cocktails at Bob's Bar">
+        </div>
+        <div class="gal-item reveal" role="listitem">
+          <img src="https://picsum.photos/seed/barfood77/400/300" alt="Bar bites — spiced kebabs and snacks">
+        </div>
+        <div class="gal-item reveal" role="listitem">
+          <img src="https://picsum.photos/seed/liveband/400/300" alt="Live music night at Bob's Bar">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-label="Contact and location">
+    <div class="container">
+      <p class="section-label">Find Us</p>
+      <h2 class="section-title">VISIT<br><span class="line2">THE BAR</span></h2>
+      <div class="section-divider" aria-hidden="true"></div>
+      <div class="contact-grid">
+
+        <div>
+          <div class="contact-item">
+            <div class="contact-icon-box" aria-hidden="true"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <p class="contact-label">Phone</p>
+              <p class="contact-value"><a href="tel:+917975619710" aria-label="Call Bob's Bar at +91 79756 19710">+91 79756 19710</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-box" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <p class="contact-label">Address</p>
+              <p class="contact-value">1, Raheja Arcade,<br>Koramangala 7th Block,<br>Bangalore 560095, Karnataka</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-box" aria-hidden="true"><i class="fa-regular fa-clock"></i></div>
+            <div>
+              <p class="contact-label">Hours</p>
+              <p class="contact-value">Monday – Sunday<br>12:00 PM – 1:00 AM</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-box" aria-hidden="true"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <div>
+              <p class="contact-label">Average Cost</p>
+              <p class="contact-value">₹1,400 for two people</p>
+            </div>
+          </div>
+          <a href="tel:+917975619710" class="btn-primary" style="margin-top:0.5rem" aria-label="Call Bob's Bar to reserve a table">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i> Call to Book a Table
+          </a>
+        </div>
+
+        <div>
+          <iframe
+            class="map-frame"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.6!2d77.6186!3d12.9343!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae148de3c87c3f%3A0x9e2e5a44b0e2a5e6!2sRaheja%20Arcade%2C%20Koramangala%207th%20Block%2C%20Bengaluru!5e0!3m2!1sen!2sin!4v1711456789!5m2!1sen!2sin"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Bob's Bar location — Koramangala, Bangalore"
+            aria-label="Map showing Bob's Bar in Koramangala, Bangalore"
+          ></iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo" aria-label="Bob's Bar">BOB'S BAR</div>
+      <ul class="footer-links" role="list">
+        <li><a href="#offerings">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <p class="footer-copy">© 2024 Bob's Bar, Koramangala, Bangalore.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
